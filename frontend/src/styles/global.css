@@ -1,0 +1,72 @@
+/* Yodeyma global app styles — layout shell + density helpers */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  background: var(--color-neutral-50);
+  font-family: var(--font-sans, "Figtree", system-ui, sans-serif);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Material Icons — base alignment */
+.material-icons {
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* Make sure inputs/buttons inherit font */
+input, select, textarea, button {
+  font-family: inherit;
+}
+
+/* Density tweaks driven by body class — repeated here so they win against kit.css ordering */
+body.density-compact .tbl tbody td { padding: 6px 12px; font-size: 12px; }
+body.density-compact .tbl thead th { padding: 8px 12px; }
+body.density-comfy .tbl tbody td { padding: 12px 14px; }
+body.density-cozy .tbl tbody td { padding: 16px 14px; font-size: 13.5px; }
+
+/* small util */
+.mono { font-family: var(--font-mono, ui-monospace, Menlo, monospace); font-size: 12px; }
+
+/* Anchor links default to inherit colour where styled in components */
+a { color: inherit; }
+
+/* KPI responsive grid for dashboards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+/* Select to match the .input look from kit.css */
+.select {
+  height: 36px;
+  padding: 0 28px 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='%236b7280'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+.select-sm { height: 30px; font-size: 12.5px; padding: 0 24px 0 10px; }
+.input-sm  { height: 30px; font-size: 12.5px; padding: 0 10px; }
+
+/* Gap helpers used in templates */
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.row   { display: flex; align-items: center; gap: 8px; }
+.col   { display: flex; flex-direction: column; gap: 8px; }

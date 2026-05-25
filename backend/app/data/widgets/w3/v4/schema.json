@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "properties": {
+    "courier_rates": {
+      "type": "object",
+      "title": "Courier Rates by Weight",
+      "patternProperties": {
+        "^\\d+kg$": {
+          "type": "number",
+          "minimum": 0,
+          "title": "Rate in EUR"
+        }
+      }
+    },
+    "fuel_surcharge_percentage": {
+      "type": "number",
+      "title": "Fuel Surcharge Percentage",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "cod_rates": {
+      "type": "object",
+      "title": "COD Rates",
+      "properties": {
+        "cod_cash": {
+          "type": "number",
+          "title": "COD Cash Rate (EUR)",
+          "minimum": 0
+        },
+        "cod_card": {
+          "type": "number",
+          "title": "COD Card Rate (EUR)",
+          "minimum": 0
+        }
+      }
+    },
+    "remote_area_patterns": {
+      "type": "array",
+      "title": "Remote Area Postal Code Patterns",
+      "items": {
+        "type": "string",
+        "title": "Regex Pattern"
+      }
+    },
+    "remote_area_surcharge": {
+      "type": "number",
+      "title": "Remote Area Surcharge (EUR)",
+      "minimum": 0
+    }
+  }
+}

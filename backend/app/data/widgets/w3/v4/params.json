@@ -1,0 +1,31 @@
+{
+  "courier_rates": {
+    "1kg": 3.0,
+    "2kg": 3.5,
+    "3kg": 4.0,
+    "4kg": 4.5,
+    "5kg": 5.0,
+    "6kg": 5.5,
+    "7kg": 6.0,
+    "8kg": 6.5,
+    "9kg": 7.0,
+    "10kg": 7.5,
+    "11kg": 8.0,
+    "12kg": 8.5,
+    "13kg": 9.0,
+    "14kg": 9.5,
+    "15kg": 10.0,
+    "16kg": 10.5,
+    "17kg": 11.0,
+    "18kg": 11.5,
+    "19kg": 12.0,
+    "20kg": 12.5
+  },
+  "fuel_surcharge_percentage": 0,
+  "cod_rates": {
+    "cod_cash": 0,
+    "cod_card": 0
+  },
+  "remote_area_patterns": [],
+  "remote_area_surcharge": 0
+}

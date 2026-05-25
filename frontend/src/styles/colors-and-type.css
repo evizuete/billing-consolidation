@@ -1,0 +1,218 @@
+/* ============================================================
+   Yodeyma Maestro de Datos — Colors & Type
+   Tokens lifted from src/styles/global.css and the codebase's
+   live use of Tailwind utility classes (emerald accents, neutral
+   greys, violet-100 avatar, red destructive).
+   ============================================================ */
+
+/* Fonts loaded via <link> tags in src/index.html (Figtree + Material Icons). */
+
+:root {
+  /* ---------- Brand ---------- */
+  --brand-name-color: #000000;        /* "YODEYMA" wordmark */
+  --brand-tagline-color: rgba(0, 0, 0, 0.6); /* "Maestro de datos" */
+  --brand-logo-fill: #000000;
+  --brand-logo-shadow: rgba(0, 0, 0, 0.25); /* fill-opacity 0.25 on logo body */
+
+  /* ---------- Neutral surfaces (oklch from global.css) ---------- */
+  --background: oklch(1 0 0);              /* page bg */
+  --foreground: oklch(0.145 0 0);          /* primary text */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);             /* near-black */
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+
+  /* ---------- Tailwind neutral hex equivalents ---------- */
+  --neutral-50:  #fafafa;
+  --neutral-100: #f5f5f5;
+  --neutral-200: #e5e5e5;
+  --neutral-300: #d4d4d4;
+  --neutral-400: #a3a3a3;
+  --neutral-500: #737373;
+  --neutral-600: #525252;
+  --neutral-700: #404040;
+  --neutral-800: #262626;
+  --neutral-900: #171717;
+
+  /* ---------- Emerald accent (the action color) ---------- */
+  --emerald-50:  #ecfdf5;
+  --emerald-100: #d1fae5;
+  --emerald-200: #a7f3d0;
+  --emerald-300: #6ee7b7;
+  --emerald-400: #34d399;   /* btn-primary fill */
+  --emerald-500: #10b981;   /* btn-primary border, focus ring */
+  --emerald-600: #059669;   /* searchbar primary action */
+  --emerald-700: #047857;   /* hover, active text */
+  --emerald-900: #064e3b;
+
+  /* ---------- Violet (avatar chip only) ---------- */
+  --violet-100: #ede9fe;
+  --violet-800: #5b21b6;
+
+  /* ---------- Destructive ---------- */
+  --destructive: oklch(0.577 0.245 27.325);
+  --red-50:  #fef2f2;
+  --red-100: #fee2e2;
+  --red-400: #f87171;
+  --red-500: #ef4444;
+  --red-700: #b91c1c;
+
+  /* ---------- Semantic (planner step states) ---------- */
+  --success-fg:    var(--emerald-700);
+  --success-soft:  var(--emerald-100);
+  --success-border: var(--emerald-300);
+
+  --warning-fg:    #b45309;
+  --warning-soft:  #fef3c7;
+  --warning-border: #fcd34d;
+
+  --error-fg:    var(--red-700);
+  --error-soft:  var(--red-100);
+  --error-border: #fca5a5;
+
+  --info-fg:    #1d4ed8;
+  --info-soft:  #dbeafe;
+  --info-border: #93c5fd;
+
+  /* ---------- Layout chrome ---------- */
+  --header-height: 52px;
+  --header-bg: #ffffff;
+  --header-border: var(--neutral-200);
+
+  /* ---------- Radius (from global.css scale) ---------- */
+  --radius: 0.625rem;          /* 10px */
+  --radius-sm: calc(var(--radius) * 0.6);  /* 6px */
+  --radius-md: calc(var(--radius) * 0.8);  /* 8px */
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);  /* 14px */
+  --radius-2xl: calc(var(--radius) * 1.8); /* 18px - card */
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6); /* button & badge pill */
+
+  /* ---------- Shadows (light, subtle) ---------- */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.10), 0 8px 10px -6px rgb(0 0 0 / 0.08);
+  --ring-card: 0 0 0 1px rgb(0 0 0 / 0.10); /* card uses ring-1 ring-foreground/10 */
+
+  /* ---------- Type ---------- */
+  --font-sans: "Figtree", "Figtree Variable", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-serif-brand: Georgia, "Times New Roman", serif; /* wordmark only */
+  --font-icon: "Material Icons", sans-serif;
+
+  /* Type scale (matches Tailwind defaults that the code uses) */
+  --text-2xs: 10px;
+  --text-xs:  11px;
+  --text-sm:  13px;     /* most body / table copy */
+  --text-base: 14px;
+  --text-md:  15px;
+  --text-lg:  18px;
+  --text-xl:  20px;
+  --text-2xl: 24px;     /* page title (planner home) */
+  --text-3xl: 30px;     /* welcome banner */
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-widest: 0.16em;   /* used on uppercase eyebrows */
+  --tracking-brand: 1.5px;     /* YODEYMA wordmark */
+  --tracking-brand-tagline: 2.5px; /* "Maestro de datos" subline */
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --header-bg: #262626;
+  --header-border: var(--neutral-700);
+}
+
+/* ============================================================
+   Semantic typography classes — opinionated defaults that match
+   live components in the codebase.
+   ============================================================ */
+
+html { font-family: var(--font-sans); color: var(--foreground); }
+
+.h1, h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  color: var(--foreground);
+}
+
+.h2, h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+}
+
+.h3, h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.eyebrow {
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+  color: var(--neutral-400);
+}
+
+.body, p {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--foreground);
+}
+
+.muted {
+  color: var(--muted-foreground);
+}
+
+.code, code, pre, .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-xs);
+}
+
+/* Brand-only specimen */
+.brand-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brand-name-color);
+  letter-spacing: var(--tracking-brand);
+  font-family: var(--font-serif-brand);
+}
+.brand-position-line {
+  font-size: 7px;
+  color: var(--brand-tagline-color);
+  letter-spacing: var(--tracking-brand-tagline);
+  margin-top: 4px;
+  font-weight: 500;
+  text-transform: uppercase;
+}

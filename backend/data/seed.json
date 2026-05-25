@@ -1,0 +1,2813 @@
+{
+  "at_concepts": [
+    {
+      "code": "AT01",
+      "description": "Concepto de Tarifa transporte (RATE por KG, por caja, por pallet)",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT02",
+      "description": "Concepto de sobrecoste por COD (efectivo o tarjeta)",
+      "notes": "El sobrecoste del COD en el pago con tarjeta es la suma del sobrecoste por COD + el sobre coste por pago tarjeta. En el caso de pago en efectivo, se aplica el sobre coste por COD. Tenedlo en cuenta",
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT03",
+      "description": "Concepto de sobrecoste por FUEL",
+      "notes": "% variable cada mes.",
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT04",
+      "description": "Concepto de Pedido Devuelto (No entregado/No aceptado - PICK&RETURN)",
+      "notes": "Esta tarifa varia por pedido estándar y Promocional. No he entendido bien a que te refieres con Pick & Return",
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT05",
+      "description": "Concepto de sobrecoste por KG extra/bulto extra",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT06",
+      "description": "Concepto de Tarifa Promocional",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT07",
+      "description": "Concepto de sobrecoste Envio a Islas",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT08",
+      "description": "Concepto de sobrecoste por envío de notificaciones",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT09",
+      "description": "Concepto de sobrecoste por TEMPORADA ALTA",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT10",
+      "description": "Concepto aplicacion VAT/IVA",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT11",
+      "description": "Concepto de sobrecoste Remote Areas",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT12",
+      "description": "Concepto de sobrecoste por proveedor específico/premium (DHL,etc)",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT13",
+      "description": "Concepto de sobrecoste por FERRY",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT14",
+      "description": "Concepto de sobrecoste por ZTL (Peatonal)",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT15",
+      "description": "Concepto sobrecoste por entrega en Sábado/Festivos",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT16",
+      "description": "Concepto de sobrecoste por bultos fuera de norma",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT17",
+      "description": "Concepto de sobrecoste por errores en expedición",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT18",
+      "description": "Concepto de descuento por número de pedidos",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT19",
+      "description": "Concepto de tarifa B2B bonificada",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT20",
+      "description": "Está contemplada la opcion Rate por zona?  Por ejemplo Grecia (Island, Inland e Islas)",
+      "notes": null,
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT21",
+      "description": "Concepto Sobrecoste Recogida no realizada (Missed Pick up)",
+      "notes": "En el caso de solicitar una recogida y no realizarse, nos pasarán un sobre coste de XXX€. Es el caso de GLS",
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT22",
+      "description": "Sobrecoste Pick-up at courier hub (Fermo Deposito)",
+      "notes": "En el caso que el cliente solicte la recogida del bulto en un hub del transporte (y no la entrega) este servicio tendra un sobrecoste",
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT23",
+      "description": "Concepto Sobrecoste Otras Zonas",
+      "notes": "Por ej. Livigno y Campione +20€ (GLS)",
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT24",
+      "description": "Concepto de Sobrecoste (Climate protect)",
+      "notes": "Por ej. 0,01€/Kg (GLS)",
+      "validated_by_luigi": false
+    },
+    {
+      "code": "AT25",
+      "description": "Concepto Sobrecoste IPC año anterior",
+      "notes": "Nos conectamos y te lo comentto si quieres. Por ej. (BRT)",
+      "validated_by_luigi": false
+    }
+  ],
+  "at_subconcepts": [
+    {
+      "code": "AT0101",
+      "parent": "AT01",
+      "description": "Tarifas \"RATE\" por rangos de kg"
+    },
+    {
+      "code": "AT0102",
+      "parent": "AT01",
+      "description": "Tarifas \"RATE\" por caja"
+    },
+    {
+      "code": "AT0103",
+      "parent": "AT01",
+      "description": "Tarifas \"RATE\" por pallet"
+    },
+    {
+      "code": "AT0201",
+      "parent": "AT02",
+      "description": "Tarifa para el COD (efectivo)"
+    },
+    {
+      "code": "AT0202",
+      "parent": "AT02",
+      "description": "Tarifa para el COD (tarjeta)"
+    },
+    {
+      "code": "AT0301",
+      "parent": "AT03",
+      "description": "Sobrecoste por FUEL"
+    },
+    {
+      "code": "AT0401",
+      "parent": "AT04",
+      "description": "Pedido devuelto"
+    },
+    {
+      "code": "AT0402",
+      "parent": "AT04",
+      "description": "Pedido PROMO devuelto"
+    },
+    {
+      "code": "AT0403",
+      "parent": "AT04",
+      "description": "Pick&Return"
+    },
+    {
+      "code": "AT0501",
+      "parent": "AT05",
+      "description": "Tarifa de KG extra"
+    },
+    {
+      "code": "AT0502",
+      "parent": "AT05",
+      "description": "Tarifa bulto extra"
+    },
+    {
+      "code": "AT0601",
+      "parent": "AT06",
+      "description": "Tarifa transporte promocional"
+    },
+    {
+      "code": "AT0602",
+      "parent": "AT06",
+      "description": "Tarifa transporte Expo pie"
+    },
+    {
+      "code": "AT0701",
+      "parent": "AT07",
+      "description": "Sobrecoste por \"Envío a  Islas\""
+    },
+    {
+      "code": "AT0801",
+      "parent": "AT08",
+      "description": "Sobrecoste por envío de notificaciones (SMS)"
+    },
+    {
+      "code": "AT0901",
+      "parent": "AT09",
+      "description": "Sobrecoste por envío en temporada PEAK"
+    },
+    {
+      "code": "AT1001",
+      "parent": "AT10",
+      "description": "Precios de los contratos sin VAT/IVA"
+    },
+    {
+      "code": "AT1101",
+      "parent": "AT11",
+      "description": "Sobrecoste por entrega a \"Áreas Remotas\""
+    },
+    {
+      "code": "AT1201",
+      "parent": "AT12",
+      "description": "Sobrecoste por envío con proveedor premium"
+    },
+    {
+      "code": "AT1301",
+      "parent": "AT13",
+      "description": "Sobrecoste por entrega en ferry"
+    },
+    {
+      "code": "AT1302",
+      "parent": "AT13",
+      "description": "Sobrecoste por impuesto IMO (ferries)"
+    },
+    {
+      "code": "AT1401",
+      "parent": "AT14",
+      "description": "Sobrecoste por entrega en ZTL (peatonal)"
+    },
+    {
+      "code": "AT1501",
+      "parent": "AT15",
+      "description": "Sobrecoste por entrega en Sábado"
+    },
+    {
+      "code": "AT1601",
+      "parent": "AT16",
+      "description": "Sobrecoste por envío no encintable"
+    },
+    {
+      "code": "AT1602",
+      "parent": "AT16",
+      "description": "Sobrecoste por envío sobredimensionado"
+    },
+    {
+      "code": "AT1603",
+      "parent": "AT16",
+      "description": "Sobrecoste por envío sobrepesado"
+    },
+    {
+      "code": "AT1604",
+      "parent": "AT16",
+      "description": "Sobrecoste por envío de material \"Peligroso\""
+    },
+    {
+      "code": "AT1605",
+      "parent": "AT16",
+      "description": "Sobrecoste por envío de baterias de Litio"
+    },
+    {
+      "code": "AT1606",
+      "parent": "AT16",
+      "description": "Sobrecoste por envío no apilable"
+    },
+    {
+      "code": "AT1701",
+      "parent": "AT17",
+      "description": "Sobrecoste por error en el teléfono/correo"
+    },
+    {
+      "code": "AT1702",
+      "parent": "AT17",
+      "description": "Sobrecoste por error en la dirección"
+    },
+    {
+      "code": "AT1703",
+      "parent": "AT17",
+      "description": "Sobrecoste por no estar integrados en plataforma"
+    },
+    {
+      "code": "AT1801",
+      "parent": "AT18",
+      "description": "Cambio de tarifas por alta volumetria"
+    },
+    {
+      "code": "AT1901",
+      "parent": "AT19",
+      "description": "Tarifa B2B bonificada"
+    }
+  ],
+  "at_country_matrix": [
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Bartolini"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "PVS"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Albania"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Polonia"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Lituania-Letonia-Estonia"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Chequia"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Eslovaquia"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Hungría"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Austria"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Bélgica"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Holanda"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Alemania"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Croacia"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Eslovenia"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Rumanía"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Bulgaria"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Grecia"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "EEUU"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Serbia"
+    },
+    {
+      "subconcept_code": "AT0101",
+      "country_label": "Rusia"
+    },
+    {
+      "subconcept_code": "AT0102",
+      "country_label": "Polonia"
+    },
+    {
+      "subconcept_code": "AT0102",
+      "country_label": "Irlanda"
+    },
+    {
+      "subconcept_code": "AT0102",
+      "country_label": "UK"
+    },
+    {
+      "subconcept_code": "AT0102",
+      "country_label": "Ucrania"
+    },
+    {
+      "subconcept_code": "AT0103",
+      "country_label": "Irlanda"
+    },
+    {
+      "subconcept_code": "AT0103",
+      "country_label": "Bélgica"
+    },
+    {
+      "subconcept_code": "AT0103",
+      "country_label": "Holanda"
+    },
+    {
+      "subconcept_code": "AT0103",
+      "country_label": "Alemania"
+    },
+    {
+      "subconcept_code": "AT0103",
+      "country_label": "Ucrania"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Bartolini"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "PVS"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Polonia"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Lituania-Letonia-Estonia"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Chequia"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Eslovaquia"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Hungría"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Austria"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Bélgica"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Holanda"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Alemania"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Croacia"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "UK"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Eslovenia"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Rumanía"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Bulgaria"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Grecia"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Serbia"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Rusia"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "country_label": "Ucrania"
+    },
+    {
+      "subconcept_code": "AT0202",
+      "country_label": "Polonia"
+    },
+    {
+      "subconcept_code": "AT0202",
+      "country_label": "Lituania-Letonia-Estonia"
+    },
+    {
+      "subconcept_code": "AT0202",
+      "country_label": "Chequia"
+    },
+    {
+      "subconcept_code": "AT0202",
+      "country_label": "Eslovaquia"
+    },
+    {
+      "subconcept_code": "AT0202",
+      "country_label": "Hungría"
+    },
+    {
+      "subconcept_code": "AT0202",
+      "country_label": "Austria"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Bartolini"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "PVS"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Polonia"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Lituania-Letonia-Estonia"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Chequia"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Eslovaquia"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Hungría"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Austria"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Bélgica"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Holanda"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Alemania"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Croacia"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "UK"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Grecia"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "country_label": "Serbia"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Bartolini"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Polonia"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Lituania-Letonia-Estonia"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Chequia"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Eslovaquia"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Hungría"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Austria"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Bélgica"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Holanda"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Alemania"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "UK"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Rumanía"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Bulgaria"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Serbia"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "country_label": "Rusia"
+    },
+    {
+      "subconcept_code": "AT0402",
+      "country_label": "UK"
+    },
+    {
+      "subconcept_code": "AT0403",
+      "country_label": "Bélgica"
+    },
+    {
+      "subconcept_code": "AT0403",
+      "country_label": "Holanda"
+    },
+    {
+      "subconcept_code": "AT0403",
+      "country_label": "Alemania"
+    },
+    {
+      "subconcept_code": "AT0403",
+      "country_label": "Ucrania"
+    },
+    {
+      "subconcept_code": "AT0501",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT0501",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT0501",
+      "country_label": "Croacia"
+    },
+    {
+      "subconcept_code": "AT0501",
+      "country_label": "Rumanía"
+    },
+    {
+      "subconcept_code": "AT0501",
+      "country_label": "Bulgaria"
+    },
+    {
+      "subconcept_code": "AT0501",
+      "country_label": "Grecia"
+    },
+    {
+      "subconcept_code": "AT0501",
+      "country_label": "Serbia"
+    },
+    {
+      "subconcept_code": "AT0501",
+      "country_label": "Rusia"
+    },
+    {
+      "subconcept_code": "AT0501",
+      "country_label": "Ucrania"
+    },
+    {
+      "subconcept_code": "AT0502",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT0502",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT0601",
+      "country_label": "Bartolini"
+    },
+    {
+      "subconcept_code": "AT0601",
+      "country_label": "PVS"
+    },
+    {
+      "subconcept_code": "AT0601",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT0601",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT0601",
+      "country_label": "Croacia"
+    },
+    {
+      "subconcept_code": "AT0601",
+      "country_label": "UK"
+    },
+    {
+      "subconcept_code": "AT0602",
+      "country_label": "Bartolini"
+    },
+    {
+      "subconcept_code": "AT0602",
+      "country_label": "UK"
+    },
+    {
+      "subconcept_code": "AT0602",
+      "country_label": "Grecia"
+    },
+    {
+      "subconcept_code": "AT0701",
+      "country_label": "Bartolini"
+    },
+    {
+      "subconcept_code": "AT0701",
+      "country_label": "PVS"
+    },
+    {
+      "subconcept_code": "AT0701",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT0701",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT0701",
+      "country_label": "Croacia"
+    },
+    {
+      "subconcept_code": "AT0701",
+      "country_label": "Grecia"
+    },
+    {
+      "subconcept_code": "AT0801",
+      "country_label": "PVS"
+    },
+    {
+      "subconcept_code": "AT0801",
+      "country_label": "Croacia"
+    },
+    {
+      "subconcept_code": "AT0801",
+      "country_label": "Eslovenia"
+    },
+    {
+      "subconcept_code": "AT0901",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT0901",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT0901",
+      "country_label": "EEUU"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Bartolini"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "PVS"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Albania"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Polonia"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Irlanda"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Chequia"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Eslovaquia"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Hungría"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Austria"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Bélgica"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Holanda"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Alemania"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Croacia"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "UK"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Eslovenia"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Rumanía"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Bulgaria"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Grecia"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "EEUU"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Serbia"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "country_label": "Rusia"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "country_label": "Bartolini"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "country_label": "PVS"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "country_label": "Albania"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "country_label": "Polonia"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "country_label": "Lituania-Letonia-Estonia"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "country_label": "UK"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "country_label": "Grecia"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "country_label": "EEUU"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "country_label": "Rusia"
+    },
+    {
+      "subconcept_code": "AT1201",
+      "country_label": "Irlanda"
+    },
+    {
+      "subconcept_code": "AT1301",
+      "country_label": "Bartolini"
+    },
+    {
+      "subconcept_code": "AT1302",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT1302",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT1401",
+      "country_label": "Bartolini"
+    },
+    {
+      "subconcept_code": "AT1501",
+      "country_label": "Lituania-Letonia-Estonia"
+    },
+    {
+      "subconcept_code": "AT1501",
+      "country_label": "Rumanía"
+    },
+    {
+      "subconcept_code": "AT1601",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT1601",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT1602",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT1602",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT1602",
+      "country_label": "UK"
+    },
+    {
+      "subconcept_code": "AT1602",
+      "country_label": "Rusia"
+    },
+    {
+      "subconcept_code": "AT1603",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT1603",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT1603",
+      "country_label": "UK"
+    },
+    {
+      "subconcept_code": "AT1603",
+      "country_label": "Rusia"
+    },
+    {
+      "subconcept_code": "AT1604",
+      "country_label": "Rusia"
+    },
+    {
+      "subconcept_code": "AT1605",
+      "country_label": "Rusia"
+    },
+    {
+      "subconcept_code": "AT1606",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT1606",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT1701",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT1701",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT1701",
+      "country_label": "Eslovenia"
+    },
+    {
+      "subconcept_code": "AT1702",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT1702",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT1702",
+      "country_label": "Eslovenia"
+    },
+    {
+      "subconcept_code": "AT1703",
+      "country_label": "España"
+    },
+    {
+      "subconcept_code": "AT1703",
+      "country_label": "Portugal"
+    },
+    {
+      "subconcept_code": "AT1801",
+      "country_label": "Grecia"
+    },
+    {
+      "subconcept_code": "AT1901",
+      "country_label": "Eslovenia"
+    }
+  ],
+  "at_configurations": [
+    {
+      "subconcept_code": "AT0101",
+      "parent_at": "AT01",
+      "general_code": "TT01",
+      "general_concept": "Tarifa transporte",
+      "params": [
+        {
+          "label": "Parámetro  unidad de medida N1",
+          "value": "peso (kg)"
+        }
+      ],
+      "info_available": "Precio fijado en el contrato en unas horquillas",
+      "direct_calculation": "SI",
+      "estimated_calculation": "Precio fijado"
+    },
+    {
+      "subconcept_code": "AT0102",
+      "parent_at": "AT01",
+      "general_code": "TT01",
+      "general_concept": "Tarifa transporte",
+      "params": [
+        {
+          "label": "Parámetro  unidad de medida N1",
+          "value": "nº cajas"
+        }
+      ],
+      "info_available": "No se conoce el nº de cajas que utilizará el Operador Logístico.",
+      "direct_calculation": "NO",
+      "estimated_calculation": "Se puede realizar una aproximación por formato referencia y una caja aproximada para dicho formato e introducirla un Excel para cada Operador en el que se de esta condición"
+    },
+    {
+      "subconcept_code": "AT0103",
+      "parent_at": "AT01",
+      "general_code": "TT01",
+      "general_concept": "Tarifa transporte",
+      "params": [
+        {
+          "label": "Parámetro  unidad de medida N1",
+          "value": "nº pallets"
+        }
+      ],
+      "info_available": "Precio fijado en el contrato en unas horquillas",
+      "direct_calculation": "NO",
+      "estimated_calculation": "Se puede realizar una aproximación por formato referencia y una caja aproximada para dicho formato e introducirla un Excel para cada Operador en el que se de esta condición"
+    },
+    {
+      "subconcept_code": "AT0601",
+      "parent_at": "AT01",
+      "general_code": "TT02",
+      "general_concept": "Tarifa transporte promocional",
+      "params": [
+        {
+          "label": "Parámetro  unidad de medida N1",
+          "value": "peso (kg)"
+        }
+      ],
+      "info_available": "Precio fijado en el contrato en unas horquillas",
+      "direct_calculation": "SI",
+      "estimated_calculation": "Precio fijado"
+    },
+    {
+      "subconcept_code": "AT0602",
+      "parent_at": "AT01",
+      "general_code": "TT02",
+      "general_concept": "Tarifa transporte promocional",
+      "params": [
+        {
+          "label": "Parámetro  unidad de medida N1",
+          "value": "Por bulto"
+        }
+      ],
+      "info_available": "Precio fijado en el contrato según el tipo de promocion (1, 2, 3, Expo Pie)",
+      "direct_calculation": "SI",
+      "estimated_calculation": "Precio fijado"
+    },
+    {
+      "subconcept_code": "AT0603",
+      "parent_at": "AT01",
+      "general_code": "TT02",
+      "general_concept": "Tarifa transporte promocional",
+      "params": [
+        {
+          "label": "Parámetro  unidad de medida N1",
+          "value": "Por expedicion"
+        }
+      ],
+      "info_available": "Precio fijado en el contrato según el tipo de promocion (1, 2, 3, Expo Pie)",
+      "direct_calculation": "SI",
+      "estimated_calculation": "Precio fijado"
+    },
+    {
+      "subconcept_code": "AT0201",
+      "parent_at": "AT02",
+      "general_code": "CD01",
+      "general_concept": "Sobrecoste COD fijo",
+      "params": [
+        {
+          "label": "Parámetro Tarifa Transporte N1",
+          "value": "-"
+        },
+        {
+          "label": "Parámetro Existe mínimo N2",
+          "value": "-"
+        }
+      ],
+      "info_available": "Tarifa fija",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT0201",
+      "parent_at": "AT02",
+      "general_code": "CD02",
+      "general_concept": "Sobrecoste COD porcentaje sin mínimo",
+      "params": [
+        {
+          "label": "Parámetro Tarifa Transporte N1",
+          "value": "Valor sin sobrecostes de la tarifa de transporte"
+        },
+        {
+          "label": "Parámetro Existe mínimo N2",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Porcentaje a aplicar sobre la tarifa base de transporte",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT0201",
+      "parent_at": "AT02",
+      "general_code": "CD02",
+      "general_concept": "Sobrecoste COD porcentaje con mínimo",
+      "params": [
+        {
+          "label": "Parámetro Tarifa Transporte N1",
+          "value": "Valor sin sobrecostes de la tarifa de transporte"
+        },
+        {
+          "label": "Parámetro Existe mínimo N2",
+          "value": "SI"
+        }
+      ],
+      "info_available": "Cálculo previo del sobrecoste de COD, siempre se escoge el valor más grande de entre el resultado de aplicar la formula o el mínimo",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT0201",
+      "parent_at": "AT02",
+      "general_code": "CD02",
+      "general_concept": "Sobrecoste COD fijo + porcentaje",
+      "params": [
+        {
+          "label": "Parámetro Tarifa Transporte N1",
+          "value": "Valor sin sobrecostes de la tarifa de transporte"
+        },
+        {
+          "label": "Parámetro Existe mínimo N2",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Cálculo previo del sobrecoste por porcentaje de COD, se suma al sobrecoste fijo",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT0202",
+      "parent_at": "AT02",
+      "general_code": "CD03",
+      "general_concept": "Sobrecoste COD tarjeta",
+      "params": [
+        {
+          "label": "Parámetro Tarifa Transporte N1",
+          "value": "Valor total del COD"
+        },
+        {
+          "label": "Parámetro Existe mínimo N2",
+          "value": "Tarjeta"
+        }
+      ],
+      "info_available": "Porcentaje a aplicar sobre el sobrecoste del COD solamente",
+      "direct_calculation": "NO",
+      "estimated_calculation": "No sabemos si el cliente va a pagar o no con tarjeta hasta que no llega la factura. Se podria calcular un estimado"
+    },
+    {
+      "subconcept_code": "AT0301",
+      "parent_at": "AT03",
+      "general_code": "FL01",
+      "general_concept": "Sobrecoste Fuel",
+      "params": [
+        {
+          "label": "Parámetro Tarifa Transporte N1",
+          "value": "Valor sin sobrecostes de la tarifa de transporte"
+        },
+        {
+          "label": "Parámetro  Bonificado N2",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Cada proveedor dispone de la información en su propia página o a una pagina del pais donde a final de mes se mira el precio del combustible. En función de ese precio, existen unas tablas y de alli obtiene el porcentaje a aplicar para el sobrecoste del FUEL.",
+      "direct_calculation": "NO",
+      "estimated_calculation": "Se podría automatizar el envío de esta información para que llegara a Yodeyma en aquellos proveedores que utilizen su propia pagina para sacar el valor del porcentage. Para las demas habría que buscar el valor de dicho mes y actualizarlo en una tabla excel."
+    },
+    {
+      "subconcept_code": "AT0301",
+      "parent_at": "AT03",
+      "general_code": "FL01",
+      "general_concept": "Sobrecoste Fuel",
+      "params": [
+        {
+          "label": "Parámetro Tarifa Transporte N1",
+          "value": "Valor sin sobrecostes de la tarifa de transporte"
+        },
+        {
+          "label": "Parámetro  Bonificado N2",
+          "value": "SI"
+        }
+      ],
+      "info_available": "No hay sobrecoste por fuel",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT0401",
+      "parent_at": "AT04",
+      "general_code": "RT01",
+      "general_concept": "Tarifa pedido devuelto bonificado",
+      "params": [
+        {
+          "label": "Parámetro Tipo Servicio N1",
+          "value": "Envío"
+        },
+        {
+          "label": "Parámetro Tipo envío N2",
+          "value": "General"
+        },
+        {
+          "label": "Parámetro  \"Está Bonificado?\" N3",
+          "value": "SI"
+        }
+      ],
+      "info_available": "Existe la información del tipo de servicio, pero en general los pedidos devueltos tienen mala trazabilidad en el sistema y se tienen que analizar a mano",
+      "direct_calculation": "NO",
+      "estimated_calculation": "Hasta que no tengamos una integracion de estados fiable no vamos atener el dato de las expediciones que vuelven al almacen en tiempos aceptables"
+    },
+    {
+      "subconcept_code": "AT0402",
+      "parent_at": "AT04",
+      "general_code": "RT01",
+      "general_concept": "Tarifa pedido devuelto bonificado",
+      "params": [
+        {
+          "label": "Parámetro Tipo Servicio N1",
+          "value": "Envío"
+        },
+        {
+          "label": "Parámetro Tipo envío N2",
+          "value": "PROMO"
+        },
+        {
+          "label": "Parámetro  \"Está Bonificado?\" N3",
+          "value": "SI"
+        }
+      ],
+      "info_available": "Existe la información del tipo de servicio, pero en general los pedidos devueltos tienen mala trazabilidad y se tienen que contabilizar a mano",
+      "direct_calculation": "NO",
+      "estimated_calculation": "Hasta que no tengamos una integracion de estados fiable no vamos atener el dato de las expediciones que vuelven al almacen en tiempos aceptables"
+    },
+    {
+      "subconcept_code": "AT0401",
+      "parent_at": "AT04",
+      "general_code": "RT02",
+      "general_concept": "Tarifa pedido devuelto",
+      "params": [
+        {
+          "label": "Parámetro Tipo Servicio N1",
+          "value": "Envío"
+        },
+        {
+          "label": "Parámetro Tipo envío N2",
+          "value": "General"
+        },
+        {
+          "label": "Parámetro  \"Está Bonificado?\" N3",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Existe la información del tipo de servicio, pero en general los pedidos devueltos tienen mala trazabilidad y se tienen que contabilizar a mano",
+      "direct_calculation": "NO",
+      "estimated_calculation": "Hasta que no tengamos una integracion de estados fiable no vamos atener el dato de las expediciones que vuelven al almacen en tiempos aceptables"
+    },
+    {
+      "subconcept_code": "AT0402",
+      "parent_at": "AT04",
+      "general_code": "RT02",
+      "general_concept": "Tarifa pedido devuelto",
+      "params": [
+        {
+          "label": "Parámetro Tipo Servicio N1",
+          "value": "Envío"
+        },
+        {
+          "label": "Parámetro Tipo envío N2",
+          "value": "PROMO"
+        },
+        {
+          "label": "Parámetro  \"Está Bonificado?\" N3",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Existe la información del tipo de servicio, pero en general los pedidos devueltos tienen mala trazabilidad y se tienen que contabilizar a mano",
+      "direct_calculation": "NO",
+      "estimated_calculation": "Hasta que no tengamos una integracion de estados fiable no vamos atener el dato de las expediciones que vuelven al almacen en tiempos aceptables"
+    },
+    {
+      "subconcept_code": "AT0403",
+      "parent_at": "AT04",
+      "general_code": "RT03",
+      "general_concept": "Tarifa servicio Pick&Return",
+      "params": [
+        {
+          "label": "Parámetro Tipo Servicio N1",
+          "value": "Pick&Return"
+        },
+        {
+          "label": "Parámetro Tipo envío N2",
+          "value": "General"
+        },
+        {
+          "label": "Parámetro  \"Está Bonificado?\" N3",
+          "value": "-"
+        }
+      ],
+      "info_available": "Existe la información y el servicio tiene precio fijo",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT0404",
+      "parent_at": "AT04",
+      "general_code": null,
+      "general_concept": "Nothig to collect",
+      "params": [
+        {
+          "label": "Parámetro Tipo Servicio N1",
+          "value": "Pick&Return"
+        },
+        {
+          "label": "Parámetro Tipo envío N2",
+          "value": "General"
+        }
+      ],
+      "info_available": "No tenemos info actualizadas a fecha de hoy",
+      "direct_calculation": "NO",
+      "estimated_calculation": "No tenemos info actualizadas a fecha de hoy"
+    },
+    {
+      "subconcept_code": "AT1001",
+      "parent_at": "AT10",
+      "general_code": "TX01",
+      "general_concept": "Aplicación de impuestos VAT",
+      "params": [
+        {
+          "label": "Parámetro Tarifa Transporte N1",
+          "value": "Valor total de la factura"
+        },
+        {
+          "label": "Parámetro Bonificado N2",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Valor del VAT fijo para cada país",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT1001",
+      "parent_at": "AT10",
+      "general_code": "TX01",
+      "general_concept": "Aplicación de impuestos VAT",
+      "params": [
+        {
+          "label": "Parámetro Tarifa Transporte N1",
+          "value": "Valor total de la factura"
+        },
+        {
+          "label": "Parámetro Bonificado N2",
+          "value": "SI"
+        }
+      ],
+      "info_available": "No aplica, los precios vienen con los impuestos incluidos",
+      "direct_calculation": "SI",
+      "estimated_calculation": "Este punto asi de memoria no m,e acuerdo si alguien envia la factura sin especificar el IVA. No creo que este caso aplique"
+    },
+    {
+      "subconcept_code": "AT0501",
+      "parent_at": "AT05",
+      "general_code": "EX01",
+      "general_concept": "Sobrecoste por Kg extra",
+      "params": [
+        {
+          "label": "Parámetro Peso expedición N1",
+          "value": "Peso (kg)"
+        },
+        {
+          "label": "Parámetro Último peso de la horquilla de tarifas N2",
+          "value": "Peso (kg)"
+        },
+        {
+          "label": "Parámetro Nº bultos extras N3",
+          "value": "-"
+        }
+      ],
+      "info_available": "Existe la información del peso de la expedición, y las horquillas de cada proveedor",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Si se mantienen el dato de Kg actualizado, ok. Actualmente no estàn actualizados todos los articulos en nuestro ERP en todas als entidades"
+    },
+    {
+      "subconcept_code": "AT0502",
+      "parent_at": "AT05",
+      "general_code": "EX02",
+      "general_concept": "Sobrecoste por bulto extra",
+      "params": [
+        {
+          "label": "Parámetro Peso expedición N1",
+          "value": "-"
+        },
+        {
+          "label": "Parámetro Último peso de la horquilla de tarifas N2",
+          "value": "-"
+        },
+        {
+          "label": "Parámetro Nº bultos extras N3",
+          "value": "Numero"
+        }
+      ],
+      "info_available": "Existe la información de numero de bultos en la expedición",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT1601",
+      "parent_at": "AT16",
+      "general_code": "ST01",
+      "general_concept": "Sobrecoste por envío no encintable",
+      "params": [
+        {
+          "label": "Parámetro Categoria N1",
+          "value": "No encintable"
+        }
+      ],
+      "info_available": "Existe la información en los contratos",
+      "direct_calculation": "SI",
+      "estimated_calculation": "No se que quiere decir"
+    },
+    {
+      "subconcept_code": "AT1602",
+      "parent_at": "AT16",
+      "general_code": "ST02",
+      "general_concept": "Sobrecoste por envío sobredimensionado",
+      "params": [
+        {
+          "label": "Parámetro Categoria N1",
+          "value": "Sobredimensionado"
+        }
+      ],
+      "info_available": "Existe la información en los contratos",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Actualmente no tenemos una campo que defina esta variable"
+    },
+    {
+      "subconcept_code": "AT1603",
+      "parent_at": "AT16",
+      "general_code": "ST03",
+      "general_concept": "Sobrecoste por envío sobrepesado",
+      "params": [
+        {
+          "label": "Parámetro Categoria N1",
+          "value": "Sobrepesado"
+        }
+      ],
+      "info_available": "Existe la información en los contratos",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Si se mantienen el dato de Kg actualizado, ok. Actualmente no estàn actualizados todos los articulos en nuestro ERP en todas als entidades"
+    },
+    {
+      "subconcept_code": "AT1604",
+      "parent_at": "AT16",
+      "general_code": "ST04",
+      "general_concept": "Sobrecoste por envío de material \"Peligroso\"",
+      "params": [
+        {
+          "label": "Parámetro Categoria N1",
+          "value": "Etiqueta \"Peligroso\""
+        }
+      ],
+      "info_available": "Existe la información en los contratos",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Actualmente no tenemos una campo que defina esta variable"
+    },
+    {
+      "subconcept_code": "AT1605",
+      "parent_at": "AT16",
+      "general_code": "ST05",
+      "general_concept": "Sobrecoste por envío de baterias de Litio",
+      "params": [
+        {
+          "label": "Parámetro Categoria N1",
+          "value": "Baterias de Litio"
+        }
+      ],
+      "info_available": "Existe la información en los contratos",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Actualmente no tenemos una campo que defina esta variable"
+    },
+    {
+      "subconcept_code": "AT1606",
+      "parent_at": "AT16",
+      "general_code": "ST06",
+      "general_concept": "Sobrecoste por envío no apilable",
+      "params": [
+        {
+          "label": "Parámetro Categoria N1",
+          "value": "No apilable"
+        }
+      ],
+      "info_available": "Existe la información en los contratos",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Actualmente no tenemos una campo que defina esta variable"
+    },
+    {
+      "subconcept_code": "AT0801",
+      "parent_at": "AT08",
+      "general_code": "NT01",
+      "general_concept": "Sobrecoste por envío de notificaciones (SMS)",
+      "params": [
+        {
+          "label": "Parámetro Incluido dentro tarifa  N1",
+          "value": "SI"
+        }
+      ],
+      "info_available": "No hay sobrecoste",
+      "direct_calculation": "-",
+      "estimated_calculation": "-"
+    },
+    {
+      "subconcept_code": "AT0801",
+      "parent_at": "AT08",
+      "general_code": "NT02",
+      "general_concept": "Sobrecoste por envío de notificaciones (SMS)",
+      "params": [
+        {
+          "label": "Parámetro Incluido dentro tarifa  N1",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Existe la información en los contratos",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT1201",
+      "parent_at": "AT12",
+      "general_code": "TP01",
+      "general_concept": "Concepto de sobrecoste por proveedor específico/premium (DHL,etc)",
+      "params": [
+        {
+          "label": "Parámetro Valor tarifa transporte N1",
+          "value": "Valor total tarifa transporte"
+        },
+        {
+          "label": "Parámetro Peso Expedición",
+          "value": "-"
+        },
+        {
+          "label": "Parámetro Incluido dentro tarifa  N1",
+          "value": "-"
+        }
+      ],
+      "info_available": "Se sabe el porcentaje que hay que aplicar sobre el valor del transporte",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT1301",
+      "parent_at": "AT12",
+      "general_code": "TP02",
+      "general_concept": "Sobrecoste por uso de FERRY",
+      "params": [
+        {
+          "label": "Parámetro Valor tarifa transporte N1",
+          "value": "Valor total tarifa transporte"
+        },
+        {
+          "label": "Parámetro Peso Expedición",
+          "value": "Peso (kg)"
+        },
+        {
+          "label": "Parámetro Incluido dentro tarifa  N1",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Hay que hacer el cálculo y escoger el mayor entre la tarifa de Ferry * kg de expedición o el valor de la tarifa mínima",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Si se mantienen el dato de Kg actualizado, ok. Actualmente no estàn actualizados todos los articulos en nuestro ERP en todas als entidades"
+    },
+    {
+      "subconcept_code": "AT1301",
+      "parent_at": "AT12",
+      "general_code": "TP02",
+      "general_concept": "Sobrecoste por uso de FERRY",
+      "params": [
+        {
+          "label": "Parámetro Valor tarifa transporte N1",
+          "value": "-"
+        },
+        {
+          "label": "Parámetro Peso Expedición",
+          "value": "Peso (kg)"
+        },
+        {
+          "label": "Parámetro Incluido dentro tarifa  N1",
+          "value": "SI"
+        }
+      ],
+      "info_available": "No tiene sobrecoste",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT1302",
+      "parent_at": "AT12",
+      "general_code": "TP03",
+      "general_concept": "Sobrecoste impuesto IMO",
+      "params": [
+        {
+          "label": "Parámetro Valor tarifa transporte N1",
+          "value": "-"
+        },
+        {
+          "label": "Parámetro Peso Expedición",
+          "value": "Peso (kg)"
+        },
+        {
+          "label": "Parámetro Incluido dentro tarifa  N1",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Esta información esta en los contratos si aplica",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Si se mantienen el dato de Kg actualizado, ok. Actualmente no estàn actualizados todos los articulos en nuestro ERP en todas als entidades"
+    },
+    {
+      "subconcept_code": "AT0701",
+      "parent_at": "AT07",
+      "general_code": "LC01",
+      "general_concept": "Sobrecoste por \"Envío a  Islas\"",
+      "params": [
+        {
+          "label": "Parámetro Tipo tarifa N1",
+          "value": "Fija (horquilla pesos)"
+        },
+        {
+          "label": "Parámetro Tarifa Transporte N2",
+          "value": "-"
+        }
+      ],
+      "info_available": "Información en los contratos",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Se podria, habria que pedir los CP que se consideran Islas, Zona Remota o ambas"
+    },
+    {
+      "subconcept_code": "AT0701",
+      "parent_at": "AT07",
+      "general_code": "LC01",
+      "general_concept": "Sobrecoste por \"Envío a  Islas\"",
+      "params": [
+        {
+          "label": "Parámetro Tipo tarifa N1",
+          "value": "Porcentaje tarifa transporte"
+        },
+        {
+          "label": "Parámetro Tarifa Transporte N2",
+          "value": "Valor tarifa transporte"
+        }
+      ],
+      "info_available": "Se sabe el porcentaje que hay que aplicar sobre el valor del transporte",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Se podria, habria que pedir los CP que se consideran Islas, Zona Remota o ambas"
+    },
+    {
+      "subconcept_code": "AT1101",
+      "parent_at": "AT07",
+      "general_code": "LC02",
+      "general_concept": "Sobrecoste por entrega a \"Áreas Remotas\"",
+      "params": [
+        {
+          "label": "Parámetro Tipo tarifa N1",
+          "value": "Fija (horquilla pesos)"
+        },
+        {
+          "label": "Parámetro Tarifa Transporte N2",
+          "value": "-"
+        }
+      ],
+      "info_available": "Información en los contratos",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Se podria, habria que pedir los CP que se consideran Islas, Zona Remota o ambas"
+    },
+    {
+      "subconcept_code": "AT1401",
+      "parent_at": "AT07",
+      "general_code": "LC03",
+      "general_concept": "Sobrecoste por entrega en ZTL (peatonal)",
+      "params": [
+        {
+          "label": "Parámetro Tipo tarifa N1",
+          "value": "Fija (por kg)"
+        },
+        {
+          "label": "Parámetro Tarifa Transporte N2",
+          "value": "Peso (kg)"
+        }
+      ],
+      "info_available": "Hay que escoger la mayor entre el mínimp por expedición o el valor de (precio de la tarifa * peso de la expedición)",
+      "direct_calculation": "Se podria",
+      "estimated_calculation": "Se podria, habria que pedir los CP que se consideran Islas, Zona Remota o ambas"
+    },
+    {
+      "subconcept_code": "AT0901",
+      "parent_at": "AT09",
+      "general_code": "PK01",
+      "general_concept": "Sobrecoste por envío en temporada PEAK",
+      "params": [
+        {
+          "label": "Parámetro Incluido en tarifa N1",
+          "value": "SI"
+        },
+        {
+          "label": "Parámetro Tipo tarifa N2",
+          "value": "-"
+        },
+        {
+          "label": "Parámetro Tarifa transporte N3",
+          "value": "-"
+        }
+      ],
+      "info_available": "No hay sobrecoste",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT0901",
+      "parent_at": "AT09",
+      "general_code": "PK01",
+      "general_concept": "Sobrecoste por envío en temporada PEAK",
+      "params": [
+        {
+          "label": "Parámetro Incluido en tarifa N1",
+          "value": "NO"
+        },
+        {
+          "label": "Parámetro Tipo tarifa N2",
+          "value": "-"
+        },
+        {
+          "label": "Parámetro Tarifa transporte N3",
+          "value": "-"
+        }
+      ],
+      "info_available": "Información en los contratos, tarifa fija",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT1501",
+      "parent_at": "AT09",
+      "general_code": "PK02",
+      "general_concept": "Sobrecoste por entrega en Sábado/Festivos",
+      "params": [
+        {
+          "label": "Parámetro Incluido en tarifa N1",
+          "value": "SI"
+        },
+        {
+          "label": "Parámetro Tipo tarifa N2",
+          "value": "-"
+        },
+        {
+          "label": "Parámetro Tarifa transporte N3",
+          "value": "-"
+        }
+      ],
+      "info_available": "No hay sobrecoste",
+      "direct_calculation": "SI",
+      "estimated_calculation": "Servicio que no utilizamos actualmente"
+    },
+    {
+      "subconcept_code": "AT1501",
+      "parent_at": "AT09",
+      "general_code": "PK02",
+      "general_concept": "Sobrecoste por entrega en Sábado/Festivos",
+      "params": [
+        {
+          "label": "Parámetro Incluido en tarifa N1",
+          "value": "NO"
+        },
+        {
+          "label": "Parámetro Tipo tarifa N2",
+          "value": "Valor fijo"
+        },
+        {
+          "label": "Parámetro Tarifa transporte N3",
+          "value": "-"
+        }
+      ],
+      "info_available": "Existe la información en los contratos",
+      "direct_calculation": "SI",
+      "estimated_calculation": "Servicio que no utilizamos actualmente"
+    },
+    {
+      "subconcept_code": "AT1501",
+      "parent_at": "AT09",
+      "general_code": "PK02",
+      "general_concept": "Sobrecoste por entrega en Sábado/Festivos",
+      "params": [
+        {
+          "label": "Parámetro Incluido en tarifa N1",
+          "value": "NO"
+        },
+        {
+          "label": "Parámetro Tipo tarifa N2",
+          "value": "Porcentaje"
+        },
+        {
+          "label": "Parámetro Tarifa transporte N3",
+          "value": "Valor tarifa transporte"
+        }
+      ],
+      "info_available": "Hay que escoger la mayor entre la fee mínima o el valor de porcentaje * valor tarifa",
+      "direct_calculation": "SI",
+      "estimated_calculation": "Servicio que no utilizamos actualmente"
+    },
+    {
+      "subconcept_code": "AT1701",
+      "parent_at": "AT17",
+      "general_code": "ER01",
+      "general_concept": "Sobrecoste por error en el teléfono/correo",
+      "params": [
+        {
+          "label": "Parámetro Incluido en tarifa N1",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Información en los contratos, tarifa fija",
+      "direct_calculation": "NO",
+      "estimated_calculation": "No tenemos esa info en prinicpio"
+    },
+    {
+      "subconcept_code": "AT1702",
+      "parent_at": "AT17",
+      "general_code": "ER02",
+      "general_concept": "Sobrecoste por error en la dirección",
+      "params": [
+        {
+          "label": "Parámetro Incluido en tarifa N1",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Información en los contratos, tarifa fija",
+      "direct_calculation": "NO",
+      "estimated_calculation": "No tenemos esa info en prinicpio"
+    },
+    {
+      "subconcept_code": "AT1703",
+      "parent_at": "AT17",
+      "general_code": "ER03",
+      "general_concept": "Sobrecoste por no estar integrados en plataforma",
+      "params": [
+        {
+          "label": "Parámetro Incluido en tarifa N1",
+          "value": "NO"
+        }
+      ],
+      "info_available": "Información en los contratos, tarifa fija",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT1801",
+      "parent_at": "AT18",
+      "general_code": "BT01",
+      "general_concept": "Cambio de tarifas por alta volumetria",
+      "params": [
+        {
+          "label": "Parámetro Régimen pedidos N1",
+          "value": "<100 pedidos/dia"
+        },
+        {
+          "label": "Parámetro Tipo Destinatario N2",
+          "value": "-"
+        }
+      ],
+      "info_available": "Información en los contratos, tarifa fija",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT1801",
+      "parent_at": "AT18",
+      "general_code": "BT01",
+      "general_concept": "Cambio de tarifas por alta volumetria",
+      "params": [
+        {
+          "label": "Parámetro Régimen pedidos N1",
+          "value": ">100 pedidos/dia"
+        },
+        {
+          "label": "Parámetro Tipo Destinatario N2",
+          "value": "-"
+        }
+      ],
+      "info_available": "Información en los contratos, tarifa fija bonificada",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT1901",
+      "parent_at": "AT18",
+      "general_code": "BT02",
+      "general_concept": "Tarifa B2B bonificada",
+      "params": [
+        {
+          "label": "Parámetro Régimen pedidos N1",
+          "value": "-"
+        },
+        {
+          "label": "Parámetro Tipo Destinatario N2",
+          "value": "General"
+        }
+      ],
+      "info_available": "Información en los contratos, tarifa fija",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    },
+    {
+      "subconcept_code": "AT1901",
+      "parent_at": "AT18",
+      "general_code": "BT02",
+      "general_concept": "Tarifa B2B bonificada",
+      "params": [
+        {
+          "label": "Parámetro Régimen pedidos N1",
+          "value": "-"
+        },
+        {
+          "label": "Parámetro Tipo Destinatario N2",
+          "value": "B2B"
+        }
+      ],
+      "info_available": "Información en los contratos, tarifa fija bonificada",
+      "direct_calculation": "SI",
+      "estimated_calculation": null
+    }
+  ],
+  "chains": [
+    {
+      "id": "al-milsped",
+      "country": "Albania",
+      "country_iso": "AL",
+      "currency": "EUR",
+      "operator_3pl": "MILSPED",
+      "operator_3pl_legal_name": "Milsped",
+      "last_mile_carriers": [
+        "Milsped",
+        "Albania Courier"
+      ],
+      "invoiced_by": "Milped",
+      "yodeyma_entity_code": null,
+      "yodeyma_entity_name": null,
+      "supervisor": null
+    },
+    {
+      "id": "de-distrimedia",
+      "country": "Alemania",
+      "country_iso": "DE",
+      "currency": "EUR",
+      "operator_3pl": "DISTRIMEDIA",
+      "operator_3pl_legal_name": "Distrimedia",
+      "last_mile_carriers": [
+        "DPD",
+        "UPSCOD"
+      ],
+      "invoiced_by": "Distrimedia",
+      "yodeyma_entity_code": "YBEL",
+      "yodeyma_entity_name": "Lamia SPRL",
+      "supervisor": "Ana"
+    },
+    {
+      "id": "at-no-limit-austria",
+      "country": "Austria",
+      "country_iso": "AT",
+      "currency": "EUR",
+      "operator_3pl": "NO LIMIT AUSTRIA",
+      "operator_3pl_legal_name": "No Limit Hungria",
+      "last_mile_carriers": [
+        "Express One",
+        "ATPost"
+      ],
+      "invoiced_by": "No limit",
+      "yodeyma_entity_code": "YPL",
+      "yodeyma_entity_name": "Sambra Health & Beauty",
+      "supervisor": "Justina/Ana"
+    },
+    {
+      "id": "be-distrimedia",
+      "country": "Bélgica",
+      "country_iso": "BE",
+      "currency": "EUR",
+      "operator_3pl": "DISTRIMEDIA",
+      "operator_3pl_legal_name": "Distrimedia",
+      "last_mile_carriers": [
+        "DPD",
+        "UPSCOD"
+      ],
+      "invoiced_by": "Distrimedia",
+      "yodeyma_entity_code": "YBEL",
+      "yodeyma_entity_name": "Lamia SPRL",
+      "supervisor": "Ana"
+    },
+    {
+      "id": "bg-fan-courier",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "currency": "RON",
+      "operator_3pl": "FAN COURIER",
+      "operator_3pl_legal_name": "Fan Courier",
+      "last_mile_carriers": [
+        "Fan Courier"
+      ],
+      "invoiced_by": "Fan Courier",
+      "yodeyma_entity_code": "YRO",
+      "yodeyma_entity_name": "Capis Health & Beauty SRL",
+      "supervisor": "Onelia"
+    },
+    {
+      "id": "cz-no-limit",
+      "country": "Chequia",
+      "country_iso": "CZ",
+      "currency": "EUR",
+      "operator_3pl": "NO LIMIT",
+      "operator_3pl_legal_name": "No Limit Rep. Checa",
+      "last_mile_carriers": [
+        "PPL"
+      ],
+      "invoiced_by": "No limit",
+      "yodeyma_entity_code": "YPL",
+      "yodeyma_entity_name": "Sambra Health & Beauty",
+      "supervisor": "Justina"
+    },
+    {
+      "id": "hr-pick-pack-d-o-o",
+      "country": "Croacia",
+      "country_iso": "HR",
+      "currency": "EUR",
+      "operator_3pl": "PICK & PACK d.o.o.",
+      "operator_3pl_legal_name": "PICK & PACK d.o.o.",
+      "last_mile_carriers": [
+        "DPD"
+      ],
+      "invoiced_by": "PICK & PACK d.o.o.",
+      "yodeyma_entity_code": "YHRV",
+      "yodeyma_entity_name": "Cariclo Beauty",
+      "supervisor": "Ana"
+    },
+    {
+      "id": "us-manifest",
+      "country": "EEUU",
+      "country_iso": "US",
+      "currency": "USD",
+      "operator_3pl": "MANIFEST",
+      "operator_3pl_legal_name": "MANIFEST",
+      "last_mile_carriers": [
+        "Varios (según tabla)"
+      ],
+      "invoiced_by": "Manifest",
+      "yodeyma_entity_code": "YUSA",
+      "yodeyma_entity_name": "Nyad Care & Beauty",
+      "supervisor": "Susana"
+    },
+    {
+      "id": "sk-no-limit",
+      "country": "Eslovaquia",
+      "country_iso": "SK",
+      "currency": "EUR",
+      "operator_3pl": "NO LIMIT",
+      "operator_3pl_legal_name": "No Limit Rep. Checa",
+      "last_mile_carriers": [
+        "SPS"
+      ],
+      "invoiced_by": "No limit",
+      "yodeyma_entity_code": "YPL",
+      "yodeyma_entity_name": "Sambra Health & Beauty",
+      "supervisor": "Justina"
+    },
+    {
+      "id": "si-ps-logistik",
+      "country": "Eslovenia",
+      "country_iso": "SI",
+      "currency": "EUR",
+      "operator_3pl": "PS LOGISTIK",
+      "operator_3pl_legal_name": "PS LOGISTIK",
+      "last_mile_carriers": [
+        "Poste Slovenije"
+      ],
+      "invoiced_by": "PS LOGISTIK/Poste Slovenije",
+      "yodeyma_entity_code": "YPL",
+      "yodeyma_entity_name": "Sambra Health & Beauty",
+      "supervisor": "Justina"
+    },
+    {
+      "id": "es-seur",
+      "country": "España",
+      "country_iso": "ES",
+      "currency": "EUR",
+      "operator_3pl": "SEUR",
+      "operator_3pl_legal_name": "Yodeyma",
+      "last_mile_carriers": [
+        "Correos Express",
+        "SEUR"
+      ],
+      "invoiced_by": "Correos Express/SEUR",
+      "yodeyma_entity_code": "YODEYMA",
+      "yodeyma_entity_name": "Yodeyma S.L.",
+      "supervisor": null
+    },
+    {
+      "id": "gr-orphee",
+      "country": "Grecia",
+      "country_iso": "GR",
+      "currency": "EUR",
+      "operator_3pl": "Orphee",
+      "operator_3pl_legal_name": "Orphee",
+      "last_mile_carriers": [
+        "Orphee"
+      ],
+      "invoiced_by": "Orphee",
+      "yodeyma_entity_code": "YGRC",
+      "yodeyma_entity_name": "Gavanes Prestige & Beauty",
+      "supervisor": "Onelia"
+    },
+    {
+      "id": "nl-distrimedia",
+      "country": "Holanda",
+      "country_iso": "NL",
+      "currency": "EUR",
+      "operator_3pl": "DISTRIMEDIA",
+      "operator_3pl_legal_name": "Distrimedia",
+      "last_mile_carriers": [
+        "Post NL"
+      ],
+      "invoiced_by": "Distrimedia",
+      "yodeyma_entity_code": "YBEL",
+      "yodeyma_entity_name": "Lamia SPRL",
+      "supervisor": "Susana"
+    },
+    {
+      "id": "hu-no-limit-hungria",
+      "country": "Hungría",
+      "country_iso": "HU",
+      "currency": "EUR",
+      "operator_3pl": "NO LIMIT HUNGRIA",
+      "operator_3pl_legal_name": "No Limit Hungria",
+      "last_mile_carriers": [
+        "Express One"
+      ],
+      "invoiced_by": "No limit",
+      "yodeyma_entity_code": "YPL",
+      "yodeyma_entity_name": "Sambra Health & Beauty",
+      "supervisor": "Justina/Ana"
+    },
+    {
+      "id": "ie-crane",
+      "country": "Irlanda",
+      "country_iso": "IE",
+      "currency": "EUR",
+      "operator_3pl": "CRANE",
+      "operator_3pl_legal_name": "Crane",
+      "last_mile_carriers": [
+        "DPD"
+      ],
+      "invoiced_by": "Crane",
+      "yodeyma_entity_code": "YIRL",
+      "yodeyma_entity_name": "Forcis",
+      "supervisor": "Susana"
+    },
+    {
+      "id": "it-bartolini",
+      "country": "Italia",
+      "country_iso": "IT",
+      "currency": "EUR",
+      "operator_3pl": "BARTOLINI",
+      "operator_3pl_legal_name": "BRT Logistics",
+      "last_mile_carriers": [
+        "BRT Corriere"
+      ],
+      "invoiced_by": "BRT Logistics/BRT Corriere",
+      "yodeyma_entity_code": "YIT",
+      "yodeyma_entity_name": "Javyk Italia",
+      "supervisor": "Cristina"
+    },
+    {
+      "id": "it-pvs",
+      "country": "Italia",
+      "country_iso": "IT",
+      "currency": "EUR",
+      "operator_3pl": "PVS",
+      "operator_3pl_legal_name": "PVS",
+      "last_mile_carriers": [
+        "GLS"
+      ],
+      "invoiced_by": "PVS",
+      "yodeyma_entity_code": "YIT",
+      "yodeyma_entity_name": "Javyk Italia",
+      "supervisor": "Cristina"
+    },
+    {
+      "id": "pl-no-limit-polonia",
+      "country": "Polonia",
+      "country_iso": "PL",
+      "currency": "EUR",
+      "operator_3pl": "NO LIMIT POLONIA",
+      "operator_3pl_legal_name": "No Limit Polonia",
+      "last_mile_carriers": [
+        "No Limit"
+      ],
+      "invoiced_by": "No limit",
+      "yodeyma_entity_code": "YPL",
+      "yodeyma_entity_name": "Sambra Health & Beauty",
+      "supervisor": "Justina"
+    },
+    {
+      "id": "pt-seur",
+      "country": "Portugal",
+      "country_iso": "PT",
+      "currency": "EUR",
+      "operator_3pl": "SEUR",
+      "operator_3pl_legal_name": "Yodeyma",
+      "last_mile_carriers": [
+        "SEUR"
+      ],
+      "invoiced_by": "SEUR",
+      "yodeyma_entity_code": "YODEYMA",
+      "yodeyma_entity_name": "Yodeyma S.L.",
+      "supervisor": null
+    },
+    {
+      "id": "ro-fan-courier",
+      "country": "Rumanía",
+      "country_iso": "RO",
+      "currency": "RON",
+      "operator_3pl": "FAN COURIER",
+      "operator_3pl_legal_name": "Fan Courier",
+      "last_mile_carriers": [
+        "Fan Courier"
+      ],
+      "invoiced_by": "Fan Courier",
+      "yodeyma_entity_code": "YRO",
+      "yodeyma_entity_name": "Capis Health & Beauty SRL",
+      "supervisor": "Onelia"
+    },
+    {
+      "id": "ru-freight-link-ponyexpress",
+      "country": "Rusia",
+      "country_iso": "RU",
+      "currency": "RUB",
+      "operator_3pl": "Freight Link (PonyExpress)",
+      "operator_3pl_legal_name": "Freight Link (PonyExpress)",
+      "last_mile_carriers": [
+        "Freight Link (PonyExpress)"
+      ],
+      "invoiced_by": "Freight Link (PonyExpress)",
+      "yodeyma_entity_code": "YRU",
+      "yodeyma_entity_name": "Antias LLC",
+      "supervisor": "Inna"
+    },
+    {
+      "id": "rs-cargo-partner",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "currency": "EUR",
+      "operator_3pl": "CARGO PARTNER",
+      "operator_3pl_legal_name": "Cargo Partner",
+      "last_mile_carriers": [
+        "DEXPRESS"
+      ],
+      "invoiced_by": "Cargo Partner/DEXPRESS",
+      "yodeyma_entity_code": "YSRB",
+      "yodeyma_entity_name": "Helen Health & Beauty",
+      "supervisor": "Ana"
+    },
+    {
+      "id": "ua-meest-express",
+      "country": "Ucrania",
+      "country_iso": "UA",
+      "currency": "UAH",
+      "operator_3pl": "Meest Express",
+      "operator_3pl_legal_name": "Kuehne & Nagel",
+      "last_mile_carriers": [
+        "Meest Express"
+      ],
+      "invoiced_by": "Kuehne & Nagel/Meest Express",
+      "yodeyma_entity_code": "YUKR",
+      "yodeyma_entity_name": "Neda Ukraine",
+      "supervisor": "Inna"
+    },
+    {
+      "id": "gb-dpd",
+      "country": "UK",
+      "country_iso": "GB",
+      "currency": "GBP",
+      "operator_3pl": "DPD",
+      "operator_3pl_legal_name": "DPD",
+      "last_mile_carriers": [
+        "DPD"
+      ],
+      "invoiced_by": "DPD",
+      "yodeyma_entity_code": "YGBR",
+      "yodeyma_entity_name": "Vikenias Parfums",
+      "supervisor": "Susana"
+    },
+    {
+      "id": "lt-no-limit",
+      "country": "Lituania",
+      "country_iso": "LT",
+      "currency": "EUR",
+      "operator_3pl": "NO LIMIT",
+      "operator_3pl_legal_name": "No Limit Polonia",
+      "last_mile_carriers": [
+        "Vanipack"
+      ],
+      "invoiced_by": "No limit",
+      "yodeyma_entity_code": "YPL",
+      "yodeyma_entity_name": "Sambra Health & Beauty",
+      "supervisor": "Justina"
+    },
+    {
+      "id": "lv-no-limit",
+      "country": "Letonia",
+      "country_iso": "LV",
+      "currency": "EUR",
+      "operator_3pl": "NO LIMIT",
+      "operator_3pl_legal_name": "No Limit Polonia",
+      "last_mile_carriers": [
+        "Vanipack"
+      ],
+      "invoiced_by": "No limit",
+      "yodeyma_entity_code": "YPL",
+      "yodeyma_entity_name": "Sambra Health & Beauty",
+      "supervisor": "Justina"
+    },
+    {
+      "id": "ee-no-limit",
+      "country": "Estonia",
+      "country_iso": "EE",
+      "currency": "EUR",
+      "operator_3pl": "NO LIMIT",
+      "operator_3pl_legal_name": "No Limit Polonia",
+      "last_mile_carriers": [
+        "Vanipack"
+      ],
+      "invoiced_by": "No limit",
+      "yodeyma_entity_code": "YPL",
+      "yodeyma_entity_name": "Sambra Health & Beauty",
+      "supervisor": "Justina"
+    }
+  ],
+  "integrations": [
+    {
+      "warehouse_location": "Albania",
+      "operator": "MILSPED",
+      "info_sent": "Envía: Información del pedido y factura (está en desarrollo todavía)\nRecibe: confirmación de picking de un pedido y estado de tránsitos",
+      "channel": "API",
+      "entry_type": "Automático",
+      "loaded_in_yodeyma": "Estados tránsitos",
+      "frequency": "Durante el día (se lanza por pedido)",
+      "invoice_format": "PDF + Excel"
+    },
+    {
+      "warehouse_location": "Bélgica / Holanda / Alemania",
+      "operator": "DISTRIMEDIA",
+      "info_sent": "Carpeta: ftp_trans/DISTRIMEDIA\n\nBEL: Facturas de Distrimedia a cliente  y XML y respuesta de pedidos (de WS)\nCOD: Excels contrarrembolso\nDEU/COD: Excels contrarrembolso\nDEU: facturas a cliente final por pedido y XML y respuesta de pedidos (de WS)\nNDL: facturas a cliente final por pedido y XML y respuesta de pedidos (de WS)",
+      "channel": "API",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "Tracking Number\norderId (suyo)\nCOD: nº expedición e importe",
+      "frequency": "Durante el día (se lanza por pedido)",
+      "invoice_format": "PDF + Excel"
+    },
+    {
+      "warehouse_location": "Croacia",
+      "operator": "PICKANDPACK",
+      "info_sent": "Carpeta: ftp_trans/PICK_AND_PACK\n\nCOD/HISTORICO: Excels contrarrembolso\nRaíz: facturas a cliente final por pedido",
+      "channel": "API",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "Tracking Number\nCOD: nº expedición e importe",
+      "frequency": "Durante el día (se lanza por pedido)",
+      "invoice_format": "PDF + Excel"
+    },
+    {
+      "warehouse_location": "EEUU",
+      "operator": "MANIFEST",
+      "info_sent": "Envía: Información del pedido y factura\nRecibe: confirmación de pedido y estado de tránsitos",
+      "channel": "API",
+      "entry_type": "Automático",
+      "loaded_in_yodeyma": "Order number\nEstado tránsitos\nTracking number\nTracking Link",
+      "frequency": null,
+      "invoice_format": "PDF + Excel"
+    },
+    {
+      "warehouse_location": "Eslovenia",
+      "operator": "POSTASLOVENIJE",
+      "info_sent": "Carpeta: ftp_trans/POSTASLOVENIJE\n\nCOD: Excels contrarrembolso\nIN: datos que parecen fichero por pedido\nOUT: CSVs de pedidos (dos, datos cliente como cabecera y datos pedido)",
+      "channel": "FTP Yodeyma",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "COD: nº expedición e importe",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "No encuentro"
+    },
+    {
+      "warehouse_location": "Grecia",
+      "operator": "ORPHEE",
+      "info_sent": "Carpeta: ftp_trans/ORPHEE\n\nCOD: Excels contrarrembolso\nIN: estados de tránsitos\nOUT: CSVs de pedidos (dos, datos cliente como cabecera y datos pedido)",
+      "channel": "FTP Yodeyma",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "COD: nº expedición e importe",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "PDF + Excel"
+    },
+    {
+      "warehouse_location": "Hungría / Austria",
+      "operator": "NOLIMIT",
+      "info_sent": "Carpeta: ftp_trans/NOLIMIT\n\nCOD: Excels contrarrembolso\nIN: no hay nada\nOUT: CSV de pedido",
+      "channel": "FTP cliente",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "COD: nº expedición e importe",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "No encuentro"
+    },
+    {
+      "warehouse_location": "Irlanda",
+      "operator": "CRANE",
+      "info_sent": "Carpeta: ftp_trans/CRANE\n\nFromCrane: vacío\nToCraneDone: ficheros de pedidos (CSVs)",
+      "channel": "FTP Yodeyma",
+      "entry_type": "Automático",
+      "loaded_in_yodeyma": "No guarda informacion",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "PDF + Excel"
+    },
+    {
+      "warehouse_location": "Italia 1",
+      "operator": "BARTOLINI",
+      "info_sent": "Carpeta: ftp_trans/BARTOLINI\n\nCOD: Excels contrarrembolso\nIN: ficheros de este tipo XX2CROP202510072240236699.DAT, y ficheros con estados de transporte ESITI_BARTOLINI_0502227_20251001093231.csv\nIN/XX2MVT: ficheros de devoluciones/abonos o tránsitos: XX2MVTP20251007155659.DAT\nOUT: Ficheros de pedidos (dos, XX3OLXP20250107143429YODEYMA.DAT y XX3OLXP20250107143429YODEYMA.chk (a modo de validación)",
+      "channel": "FTP cliente",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "Estados tránsitos\nCOD: nº expedición e importe",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "PDF"
+    },
+    {
+      "warehouse_location": "Italia 2",
+      "operator": "PVS",
+      "info_sent": "Carpeta: ftp_trans/PVS\n\nCOD: Excels contrarrembolso\nIN: estados de transporte (yodeyma_deliveries_08.10.2025_08.59.00.csv)\nOUT: CSVs de pedidos (dos, datos cliente como cabecera y datos pedido)",
+      "channel": "FTP Yodeyma",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "COD: nº expedición e importe\nDevoluciones: empresa, almacén, expedición, artículo y cantidad",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "PDF + Excel"
+    },
+    {
+      "warehouse_location": "Polonia / Estonia / Letonia / Lituania",
+      "operator": "NOLIMIT",
+      "info_sent": "Carpeta: ftp_trans/NOLIMIT\n\nCOD/(Polonia.Poland, Estonia.Estonia, Letonia.Latvia y Lituania.Lithuania): Excels contrarrembolso. \nIN: no hay nada\nOUT: CSV de pedido",
+      "channel": "FTP cliente",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "COD: nº expedición e importe",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "PDF + Excel"
+    },
+    {
+      "warehouse_location": "Reino Unido",
+      "operator": "DPD",
+      "info_sent": "Carpeta: ftp_trans/DPD_UK\n\nCOD: vacío\nIN: vacío\nOUT: CSVs de datos pedidos",
+      "channel": "API",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "No recibimos nada del web service",
+      "frequency": "Durante el día (se lanza por pedido)",
+      "invoice_format": "PDF + Excel"
+    },
+    {
+      "warehouse_location": "Irlanda Norte",
+      "operator": "CRANE",
+      "info_sent": "Carpeta: ftp_trans/CRANE\n\nFromCrane: vacío\nToCraneDone: ficheros de pedidos (CSVs)",
+      "channel": "FTP Yodeyma",
+      "entry_type": "Automático",
+      "loaded_in_yodeyma": "No guarda informacion",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "PDF + Excel"
+    },
+    {
+      "warehouse_location": "República Checa / Eslovaquia",
+      "operator": "NOLIMIT",
+      "info_sent": "Carpeta: ftp_trans/NOLIMIT\n\nCOD/(Republica_Checa.Czech_Republic y Eslovaquia.Slovakia): Excels contrarrembolso. \nIN: no hay nada\nOUT: CSV de pedido",
+      "channel": "FTP cliente",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "COD: nº expedición e importe",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "No encuentro"
+    },
+    {
+      "warehouse_location": "Rumanía / Bulgaria",
+      "operator": "FAN COURIER",
+      "info_sent": "Carpeta: ftp_trans/FANCOURIER\n\nCOD: Excels contrarrembolso\nIN: no hay nada\nOUT: no hay nada",
+      "channel": "API",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "COD: nº expedición e importe",
+      "frequency": null,
+      "invoice_format": "PDF + Excel"
+    },
+    {
+      "warehouse_location": "Rusia",
+      "operator": "PONY EXPRESS",
+      "info_sent": "Carpeta: ftp_trans/PONYEXPRESS\n\nCOD: Excels contrarrembolso.\nIN: no hay nada\nOUT: CSV de pedido",
+      "channel": "FTP cliente",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "COD: nº expedición e importe",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "PDF"
+    },
+    {
+      "warehouse_location": "Serbia",
+      "operator": "DAILY EXPRESS",
+      "info_sent": "Carpeta: ftp_trans/DEXPRESS\n\nCOD/HISTORICO: Excels contrarrembolso.\nIN: no hay nada\nOUT: CSVs de pedidos (2 de cada, cabecera y líneas)",
+      "channel": "FTP Yodeyma",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "COD: nº expedición e importe",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "PDF"
+    },
+    {
+      "warehouse_location": "Ucrania",
+      "operator": "KUEHNENAGEL",
+      "info_sent": "Carpeta: ftp_trans/KUEHNE\n\nCOD: no hay nada\nIN: no hay nada\nOUT: CSVs de pedidos (dos, datos cliente como cabecera y datos pedido)",
+      "channel": "FTP Yodeyma",
+      "entry_type": "Automático\n(Cod: se pasa macro a Excel y se lanza proceso manualmente)",
+      "loaded_in_yodeyma": "COD: nº expedición e importe",
+      "frequency": "Se ejecutan durante todo el día",
+      "invoice_format": "PDF + Excel"
+    }
+  ],
+  "systems": [
+    {
+      "application": "Axapta",
+      "modules": "Finanzas-Contabilidad; Controlling; Compras; Almacenes; Producción; Ventas y Distribución",
+      "database": "Microsoft SQL",
+      "engine": "SQL",
+      "deployment": "On Premise",
+      "scope": "Todos menos EEUU",
+      "notes": "Toda la información que se comparte con centros logísticos se obtiene de AX"
+    },
+    {
+      "application": "Business Central",
+      "modules": "Controlling; Ventas y Distribución",
+      "database": "Microsoft SQL",
+      "engine": "SQL",
+      "deployment": "SaaS",
+      "scope": "EEUU",
+      "notes": "Toda la información que se comparte el centro logístico de EEUU se obtiene de Business Central"
+    }
+  ],
+  "integration_states": [
+    {
+      "ye_code": "YRU",
+      "integration_line": "Pony Express - POR FTP",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "YRO",
+      "integration_line": "FAN COURIER - WEB SERVICE",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "YGRC",
+      "integration_line": "ORPHEE - POR FTP",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "YSRB",
+      "integration_line": "DEXPRESS - POR FTP",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "YIT",
+      "integration_line": "BRT - POR FTP",
+      "label_status": "OK",
+      "tracking_status": "OK"
+    },
+    {
+      "ye_code": "YIT",
+      "integration_line": "PVS - POR FTP",
+      "label_status": "OK",
+      "tracking_status": "OK"
+    },
+    {
+      "ye_code": "YUKR",
+      "integration_line": "Kuehne-nagel - POR FTP",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "YPL",
+      "integration_line": "NOLIMIT - POR FTP",
+      "label_status": "OK",
+      "tracking_status": "OK"
+    },
+    {
+      "ye_code": "YPL",
+      "integration_line": "NOLIMIT - POR FTP",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "SAMBRA HEALTH &BEAUTY",
+      "integration_line": "SPS - Slovañ Parcel Service - es transportista",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "República Checa / Eslovaquia",
+      "integration_line": "PPL - es transportista",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "YPL",
+      "integration_line": "NOLIMIT - POR FTP",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "SAMBRA HEALTH &BEAUTY",
+      "integration_line": "EXPRESS ONE - es transportista",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "YPL",
+      "integration_line": "PS LOGITIKA - POR FTP",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "SAMBRA HEALTH &BEAUTY",
+      "integration_line": "POSTA SLOVENJE - es transportista",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "YBEL",
+      "integration_line": "DISTRIMEDIA - WEB SERVICE",
+      "label_status": "OK",
+      "tracking_status": "OK"
+    },
+    {
+      "ye_code": "LAMIA SPRL",
+      "integration_line": "DPD - POST NL - UPS",
+      "label_status": "X",
+      "tracking_status": "OK"
+    },
+    {
+      "ye_code": "YGBR",
+      "integration_line": "DPD - WEB SERVICE",
+      "label_status": "OK",
+      "tracking_status": "OK"
+    },
+    {
+      "ye_code": "YUSA",
+      "integration_line": "Manifest - WEB SERVICE",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "YIRL - CRANE",
+      "integration_line": "CRANE - POR FTP",
+      "label_status": "X",
+      "tracking_status": "X"
+    },
+    {
+      "ye_code": "Milsped",
+      "integration_line": "MILSPED - WEB SERVICE (en desarrollo)",
+      "label_status": "X",
+      "tracking_status": "X"
+    }
+  ]
+}

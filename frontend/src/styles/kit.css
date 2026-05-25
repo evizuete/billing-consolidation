@@ -1,0 +1,185 @@
+/* Maestro de Datos — UI Kit primitives
+ * Mirror of select shadcn/Tailwind utilities used in the real app.
+ * Only what the kit needs; not a full Tailwind reset.
+ */
+
+/* Token bridge — concrete values, mirrors colors_and_type.css.
+ * Inline (not var()) so this works regardless of cascade timing. */
+:root {
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.145 0 0);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.145 0 0);
+  --color-primary: #059669;             /* emerald-600 */
+  --color-primary-foreground: #ffffff;
+  --color-secondary: oklch(0.97 0 0);
+  --color-secondary-foreground: oklch(0.205 0 0);
+  --color-muted: oklch(0.97 0 0);
+  --color-muted-foreground: oklch(0.556 0 0);
+  --color-accent: oklch(0.97 0 0);
+  --color-accent-foreground: oklch(0.205 0 0);
+  --color-border: oklch(0.922 0 0);
+  --color-input: oklch(0.922 0 0);
+  --color-ring: oklch(0.708 0 0);
+
+  --color-emerald-50:  #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+
+  --color-neutral-50:  #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+
+  --radius-full: 9999px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-foreground);
+  background: var(--color-background);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+
+/* ── Buttons (shadcn-style) ────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 16px; border-radius: var(--radius-md);
+  font-size: 14px; font-weight: 500;
+  border: 1px solid transparent;
+  transition: background-color .15s, color .15s, border-color .15s, opacity .15s;
+  background: transparent; color: var(--color-foreground);
+  text-decoration: none;
+}
+.btn .material-icons { font-size: 18px; }
+.btn-default { background: var(--color-primary); color: var(--color-primary-foreground); }
+.btn-default:hover { background: oklch(0.55 0.12 165); }
+.btn-outline { border-color: var(--color-border); background: var(--color-background); }
+.btn-outline:hover { background: var(--color-accent); color: var(--color-accent-foreground); }
+.btn-ghost { color: var(--color-muted-foreground); }
+.btn-ghost:hover { background: var(--color-emerald-100); color: var(--color-emerald-700); }
+/* Chrome icon button — neutral hover, used for header chrome (menu, search, etc.) */
+.btn-chrome { color: var(--color-foreground); background: transparent; border: 1px solid transparent; }
+.btn-chrome:hover { background: var(--color-neutral-100); }
+.btn-sm { height: 32px; padding: 0 12px; font-size: 13px; border-radius: var(--radius-md); }
+.btn-icon { width: 36px; padding: 0; }
+.btn-link-list { /* legacy .btn from PlannerHome */
+  display: block; width: 100%; text-align: left;
+  padding: 8px 12px; border-radius: var(--radius-md); font-size: 13px;
+  background: transparent; color: var(--color-neutral-600); border: none;
+}
+.btn-link-list:hover { background: var(--color-emerald-100); color: var(--color-emerald-600); }
+.btn-link-list:disabled:hover { background: transparent; color: var(--color-neutral-600); }
+
+/* ── Card ─────────────────────────────────────────────── */
+.card {
+  background: var(--color-card); color: var(--color-card-foreground);
+  border: 1px solid var(--color-border); border-radius: var(--radius-xl);
+  padding: 24px; box-shadow: var(--shadow-sm);
+}
+.card-hd { display: grid; gap: 6px; grid-template-columns: 1fr auto; align-items: start; }
+.card-hd > .card-hd-text { display: flex; flex-direction: column; gap: 6px; grid-column: 1; }
+.card-hd > .card-action { grid-column: 2; grid-row: 1 / span 3; }
+.card-desc { color: var(--color-muted-foreground); font-size: 13px; }
+.card-title { font-size: 24px; font-weight: 600; line-height: 1.2; }
+
+/* ── Badge ─────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 10px; border-radius: var(--radius-full);
+  font-size: 12px; font-weight: 500; border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge-default { background: var(--color-primary); color: var(--color-primary-foreground); }
+.badge-secondary { background: var(--color-secondary); color: var(--color-secondary-foreground); }
+.badge-outline { border-color: var(--color-border); color: var(--color-foreground); }
+.badge-ok { background: var(--color-emerald-100); color: var(--color-emerald-700); border-color: var(--color-emerald-300); }
+.badge-warn { background: oklch(0.96 0.05 90); color: oklch(0.45 0.13 60); border-color: oklch(0.85 0.10 80); }
+
+/* ── Form: input + field ──────────────────────────────── */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.label { font-size: 13px; font-weight: 500; color: var(--color-foreground); }
+.input {
+  height: 36px; padding: 0 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--color-input); background: var(--color-background);
+  font-size: 14px; font-family: inherit; color: var(--color-foreground);
+  transition: border-color .15s, box-shadow .15s;
+  outline: none; width: 100%;
+}
+.input:focus {
+  border-color: var(--color-emerald-500);
+  box-shadow: 0 0 0 3px oklch(0.65 0.18 165 / 0.15);
+}
+.field-help { font-size: 12px; color: var(--color-muted-foreground); }
+
+/* ── Alert ─────────────────────────────────────────────── */
+.alert {
+  display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; row-gap: 2px;
+  padding: 12px 14px; border-radius: var(--radius-md);
+  border: 1px solid var(--color-border); background: var(--color-card);
+  font-size: 13px;
+}
+.alert .material-icons { font-size: 18px; line-height: 1; }
+.alert-title { font-weight: 600; }
+.alert-desc { color: var(--color-muted-foreground); }
+.alert-success { background: oklch(0.96 0.04 165); border-color: var(--color-emerald-300); color: var(--color-emerald-700); }
+.alert-success .alert-desc { color: var(--color-emerald-700); opacity: .85; }
+.alert-warn { background: oklch(0.97 0.04 90); border-color: oklch(0.80 0.10 80); color: oklch(0.40 0.12 60); }
+.alert-error { background: oklch(0.96 0.05 25); border-color: oklch(0.78 0.13 25); color: oklch(0.45 0.18 25); }
+
+/* ── Tabs ─────────────────────────────────────────────── */
+.tabs { border-bottom: 1px solid var(--color-border); display: flex; gap: 0; }
+.tab {
+  padding: 12px 16px; font-size: 14px; color: var(--color-muted-foreground);
+  border-bottom: 2px solid transparent; cursor: pointer; user-select: none;
+  background: none; border-left: none; border-right: none; border-top: none;
+}
+.tab:hover { color: var(--color-foreground); }
+.tab.tab-active {
+  color: var(--color-emerald-700); border-bottom-color: var(--color-emerald-500);
+  font-weight: 500;
+}
+
+/* ── Breadcrumb ───────────────────────────────────────── */
+.breadcrumb { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-muted-foreground); }
+.breadcrumb a { color: inherit; text-decoration: none; }
+.breadcrumb a:hover { color: var(--color-foreground); }
+.breadcrumb .sep { opacity: .5; }
+.breadcrumb .crumb-active { color: var(--color-foreground); font-weight: 500; }
+
+/* ── Layout helpers ───────────────────────────────────── */
+.row { display: flex; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; } .gap-6 { gap: 24px; } .gap-8 { gap: 32px; }
+.muted { color: var(--color-muted-foreground); }
+.center { display: flex; align-items: center; justify-content: center; }
+
+/* Brand block (lockup) — copied from Aside.tsx CSS */
+.brand-container { display: inline-flex; align-items: center; gap: 8px; }
+.brand { display: flex; flex-direction: column; line-height: 1; }
+.brand-name { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 16px; letter-spacing: 1.5px; color: #000; }
+.brand-position-line { font-size: 8px; letter-spacing: 2.5px; color: rgb(0 0 0 / .60); text-transform: uppercase; font-weight: 500; margin-top: 4px; }
